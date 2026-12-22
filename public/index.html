@@ -1,23 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Memory game</title>
+    <title>Magic Match</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main id="app">
-      <h1>Card Flip Memory Game</h1>
-      <p>Click the card to flip it.</p>
+    <div id="app">
+      <header>
+        <h1>Magic Match</h1>
+        <p>Flip, Match &amp; Learn!</p>
+      </header>
+      <main>
+        <p>Flip two cards and find the matching pictures.</p>
 
-      <button class="card" type="button" aria-label="Flip card" aria-pressed="false">
-        <span class="card__inner">
-          <span class="card__face card__front">?</span>
-          <span class="card__face card__back">A</span>
-        </span>
-      </button>
-    </main>
+        <section aria-label="Game board">
+          <div id="card-grid"></div>
+        </section>
+      </main>
+      <footer>
+        <p>Developed by Team Gryffindor</p>
+      </footer>
+    </div>
 
     <script src="script.js"></script>
   </body>
