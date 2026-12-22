@@ -37,5 +37,4 @@ CREATE TABLE game_cards (
     position INTEGER NOT NULL,
     is_matched BOOLEAN NOT NULL DEFAULT FALSE,
     UNIQUE (game_id, position),
-    UNIQUE (game_id, card_id)
 );
