@@ -1,3 +1,5 @@
+/* Global styles */
+
 *,
 *::before,
 *::after {
@@ -15,12 +17,16 @@ body {
   line-height: 1.5;
 }
 
+/* Main application layout */
+
 #app {
   max-width: 1200px;
   margin: 0 auto;
   padding: 1rem;
   text-align: center;
 }
+
+/* Game board layout with four equal columns */
 
 #card-grid {
   display: grid;
@@ -29,6 +35,8 @@ body {
   max-width: 760px;
   margin: 0 auto;
 }
+
+/* Card button layout and 3D perspective */
 
 .card {
   width: 100%;
@@ -40,6 +48,8 @@ body {
   perspective: 1000px;
 }
 
+/* Inner card container and flip animation */
+
 .card__inner {
   display: block;
   width: 100%;
@@ -49,9 +59,13 @@ body {
   transform-style: preserve-3d;
 }
 
+/* Rotate the card when JavaScript adds the is-flipped class */
+
 .card.is-flipped .card__inner {
   transform: rotateY(180deg);
 }
+
+/* Shared styles for both sides of the card */
 
 .card__face {
   display: grid;
@@ -65,16 +79,30 @@ body {
   backface-visibility: hidden;
 }
 
+/* Face-down side of the card */
+
 .card__front {
   background: #4a90e2;
   color: #fff;
 }
+
+/* Revealed side of the card */
 
 .card__back {
   background: #fff;
   color: #222;
   transform: rotateY(180deg);
 }
+
+/* Resize fruit images while keeping their original proportions */
+
+.card__back img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+/* Show a visible outline for keyboard navigation */
 
 .card:focus-visible {
   outline: 3px solid #f0a500;
