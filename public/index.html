@@ -1,20 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Memory Game</title>
+    <title>Memory game</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main id="app">
       <h1>Card Flip Memory Game</h1>
-      <p>Find all matching fruit pairs!</p>
+      <p>Click the card to flip it.</p>
 
-      <section id="game-board" class="game-board">
-        <!-- JavaScript will generate the cards here -->
-      </section>
+      <button class="card" type="button" aria-label="Flip card" aria-pressed="false">
+        <span class="card__inner">
+          <span class="card__face card__front">?</span>
+          <span class="card__face card__back">A</span>
+        </span>
+      </button>
     </main>
 
     <script src="script.js"></script>
