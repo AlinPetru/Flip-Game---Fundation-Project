@@ -7,6 +7,11 @@ const API_URL = "https://flip-game-backend.onrender.com/api/cards";
 document.addEventListener("DOMContentLoaded", async () => {
   const cardGrid = document.getElementById("card-grid");
 
+  // Create the loading message outside the card grid.
+  const loadingMessage = document.createElement("p");
+  loadingMessage.textContent = "Loading cards...";
+  cardGrid.parentElement.insertBefore(loadingMessage, cardGrid);
+
   try {
     // 1. Request card data from the backend.
     const response = await fetch(API_URL);
@@ -18,6 +23,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // 2. Convert the response into JavaScript data.
     const cardItems = await response.json();
+
+    // Remove the loading message after receiving the data.
+    loadingMessage.remove();
 
     // 3. Create two copies of every card.
     const gameCards = [];
@@ -122,6 +130,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   } catch (error) {
     console.error("Failed to load cards:", error);
+
+    loadingMessage.remove();
     cardGrid.textContent = "Unable to load cards. Please try again later.";
   }
 });
