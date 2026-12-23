@@ -67,17 +67,23 @@ difficulty levels.
 The project is currently in Sprint 1.
 
 - Initial single-card prototype
-- Interactive card flip and animation
+- Interactive card flipping and animation
+- Dynamic 3×4 card grid
+- Six unique fruit cards forming twelve cards in matching pairs
+- Random card shuffling
+- Fruit images displayed dynamically using JavaScript
 - Initial game design in Figma
 - First frontend deployment using Cloudflare
 - Product Backlog and Sprint 1 planning
-- Repository setup in progress
+- Shared repository and folder structure established
 
 ## Project Structure
 
 - public/index.html - HTML structure
 - public/style.css - Styling and layout
 - public/script.js - JavaScript functionality
+- public/images/ - Fruit card images
+- backend/ - Backend and database functionality
 - README.md - Project documentation
 - .gitignore - Files excluded from Git tracking
 
@@ -95,12 +101,19 @@ Initial single-card prototype:
 
 https://flip-game---fundation-project.petru19932001.workers.dev/
 
+## Image Credits
+
+Fruit illustrations by [OpenMoji](https://openmoji.org/).
+
+Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The original image files have been renamed for use in this project.
+
 ## Team
 
 - Aysenur
 - Peter
-
-Team Gryffindor
+  Team Gryffindor
 
 ## Project Status
 
