@@ -41,14 +41,14 @@ difficulty levels.
 - CSS
 - JavaScript
 
-### Backend (Planned)
+### Backend
 
 - Node.js
 - Express.js
-
-### Database (Planned)
-
-- SQL
+- PostgreSQL
+- node-postgres (`pg`)
+- dotenv
+- CORS
 
 ### Development and Collaboration Tools
 
@@ -60,7 +60,8 @@ difficulty levels.
 
 ### Deployment
 
-- Cloudflare (initial frontend prototype)
+- Cloudflare Workers (frontend)
+- Render (backend and PostgreSQL database)
 
 ## Current Progress
 
@@ -73,9 +74,13 @@ The project is currently in Sprint 1.
 - Random card shuffling
 - Fruit images displayed dynamically using JavaScript
 - Initial game design in Figma
-- First frontend deployment using Cloudflare
-- Product Backlog and Sprint 1 planning
-- Shared repository and folder structure established
+- Frontend deployed using Cloudflare
+- Backend API developed using Express.js
+- PostgreSQL database created
+- Database schema implemented
+- API endpoints tested successfully using Postman
+- Local PostgreSQL development environment configured
+- Initial fruit card data stored in PostgreSQL
 
 ## Project Structure
 
@@ -83,21 +88,121 @@ The project is currently in Sprint 1.
 - public/style.css - Styling and layout
 - public/script.js - JavaScript functionality
 - public/images/ - Fruit card images
-- backend/ - Backend and database functionality
+- backend/server.js - Express API
+- backend/db.js - PostgreSQL connection
+- backend/schema.sql - Database schema
+- backend/setup-db.js - Database table setup
+- backend/seed.js - Initial card data
+- backend/.env.example - Environment configuration example
 - README.md - Project documentation
 - .gitignore - Files excluded from Git tracking
 
 ## How to Run Locally
 
-To test the current frontend prototype:
+### Requirements
 
-1. Clone the GitHub repository.
-2. Open the project folder in VS Code.
-3. Open public/index.html with Live Server.
+- Node.js and npm
+- PostgreSQL 18 or compatible version
+- VS Code
+- Live Server extension (for frontend)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/AlinPetru/Flip-Game---Fundation-Project.git
+cd Flip-Game---Fundation-Project
+```
+
+### 2. Set up the database
+
+Install and start PostgreSQL.
+
+Create a local database:
+
+```bash
+createdb flipgame
+```
+
+### 3. Configure the backend
+
+Navigate to the backend folder:
+
+```bash
+cd backend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create your local environment file:
+
+```bash
+cp .env.example .env
+```
+
+Update `.env` with your local PostgreSQL connection:
+
+```env
+DATABASE_URL=postgresql://YOUR_USERNAME@localhost:5432/flipgame
+PORT=3000
+FRONTEND_URL=http://127.0.0.1:5500,http://localhost:5500
+```
+
+Replace `YOUR_USERNAME` with your local PostgreSQL username.
+
+Never commit your `.env` file or share database credentials.
+
+### 4. Create database tables
+
+For a new, empty local database, run:
+
+```bash
+npm run setup-db
+```
+
+### 5. Insert initial card data
+
+Run:
+
+```bash
+npm run seed
+```
+
+This inserts the six fruit cards into the database.
+
+### 6. Start the backend
+
+Run:
+
+```bash
+npm run dev
+```
+
+The API will be available at:
+
+http://localhost:3000
+
+### 7. Start the frontend
+
+Open `public/index.html` using the VS Code Live Server extension.
+
+## API Endpoints
+
+| Method | Endpoint     | Description              |
+| ------ | ------------ | ------------------------ |
+| GET    | /            | API welcome message      |
+| GET    | /health      | Health check             |
+| GET    | /api/test-db | Test database connection |
+| GET    | /api/cards   | Retrieve all cards       |
+
+### Production API
+
+https://flip-game-backend.onrender.com
 
 ## Live Demo
-
-Initial single-card prototype:
 
 https://flip-game---fundation-project.petru19932001.workers.dev/
 
@@ -113,7 +218,8 @@ The original image files have been renamed for use in this project.
 
 - Aysenur
 - Peter
-  Team Gryffindor
+
+Team Gryffindor
 
 ## Project Status
 
