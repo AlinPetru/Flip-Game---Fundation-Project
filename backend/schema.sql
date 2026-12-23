@@ -36,5 +36,5 @@ CREATE TABLE game_cards (
     card_id INTEGER NOT NULL REFERENCES cards(id),
     position INTEGER NOT NULL,
     is_matched BOOLEAN NOT NULL DEFAULT FALSE,
-    UNIQUE (game_id, position),
+    UNIQUE (game_id, position)
 );
