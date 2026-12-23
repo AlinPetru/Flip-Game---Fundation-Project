@@ -1,3 +1,4 @@
+
 *,
 *::before,
 *::after {
@@ -22,6 +23,16 @@ body {
   text-align: center;
 }
 
+/* Game grid */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 180px);
+  gap: 1rem;
+  justify-content: center;
+  margin: 2rem auto;
+}
+
+/* Card */
 .card {
   width: 180px;
   height: 240px;
@@ -68,7 +79,41 @@ body {
   transform: rotateY(180deg);
 }
 
+.card__back img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
 .card:focus-visible {
   outline: 3px solid #f0a500;
   outline-offset: 5px;
+}
+
+/* Smaller screens */
+@media (max-width: 800px) {
+  .game-board {
+    grid-template-columns: repeat(3, 140px);
+  }
+
+  .card {
+    width: 140px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-board {
+    grid-template-columns: repeat(3, 100px);
+    gap: 0.5rem;
+  }
+
+  .card {
+    width: 100px;
+    height: 140px;
+  }
+
+  .card__face {
+    font-size: 2.5rem;
+  }
 }
