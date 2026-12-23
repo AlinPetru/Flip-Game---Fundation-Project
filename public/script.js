@@ -64,6 +64,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Select the game board container.
   const cardGrid = document.getElementById("card-grid");
 
+  // Store and display the number of card reveals.
+  let revealCount = 0;
+  const revealDisplay = document.getElementById("reveal-count");
+
+  // Store the elapsed time and track whether the timer has started.
+  let elapsedSeconds = 0;
+  let timerStarted = false;
+  const timerDisplay = document.getElementById("timer");
+
+  // Store the currently revealed cards.
+  let flippedCards = [];
+
   // Create a separate button for each card in the shuffled array.
   for (let i = 0; i < gameCards.length; i++) {
     const cardItem = gameCards[i];
@@ -100,8 +112,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Flip the selected card and update its accessibility state.
     card.addEventListener("click", () => {
+      // Prevent further clicks while two cards are revealed.
+      if (flippedCards.length === 2) {
+        return;
+      }
+
+      // Start the timer only on the first card click.
+      if (timerStarted === false) {
+        timerStarted = true;
+
+        setInterval(() => {
+          elapsedSeconds = elapsedSeconds + 1;
+          timerDisplay.textContent = elapsedSeconds;
+        }, 1000);
+      }
+
+      // Flip the selected card and update its accessibility state.
       const isFlipped = card.classList.toggle("is-flipped");
       card.setAttribute("aria-pressed", String(isFlipped));
+
+      // Count and store revealed cards.
+      if (isFlipped) {
+        revealCount = revealCount + 1;
+        revealDisplay.textContent = revealCount;
+        flippedCards.push(card);
+      } else {
+        const cardIndex = flippedCards.indexOf(card);
+        flippedCards.splice(cardIndex, 1);
+      }
+
+      // Automatically close both cards after two seconds.
+      if (flippedCards.length === 2) {
+        setTimeout(() => {
+          for (let i = 0; i < flippedCards.length; i++) {
+            flippedCards[i].classList.remove("is-flipped");
+            flippedCards[i].setAttribute("aria-pressed", "false");
+          }
+
+          flippedCards = [];
+        }, 2000);
+      }
     });
 
     // Add the completed card to the game board.
